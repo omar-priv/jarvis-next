@@ -23,8 +23,9 @@ pub fn list_input_devices() -> Vec<(String, String)> {
             waveInGetDevCapsW(id as usize, &mut caps, std::mem::size_of::<WAVEINCAPSW>() as u32)
         };
         if rc == 0 {
-            let len = caps.szPname.iter().position(|&c| c == 0).unwrap_or(caps.szPname.len());
-            let name = String::from_utf16_lossy(&caps.szPname[..len]).trim().to_string();
+            let device_name = caps.szPname;
+            let len = device_name.iter().position(|&c| c == 0).unwrap_or(device_name.len());
+            let name = String::from_utf16_lossy(&device_name[..len]).trim().to_string();
             if !name.is_empty() {
                 out.push((id.to_string(), name));
             }
@@ -579,7 +580,8 @@ fn run_capture_loop(
             progressed = true;
             let recorded = buffers[cur].1.dwBytesRecorded as usize;
             let mut samples = Vec::with_capacity(recorded / 2);
-            let bytes = &buffers[cur].0[..recorded.min(CHUNK_BYTES)];
+            // Copy the captured bytes before returning the buffer to the audio driver.
+            let bytes = buffers[cur].0[..recorded.min(CHUNK_BYTES)].to_vec();
             for pair in bytes.chunks_exact(2) {
                 samples.push(i16::from_le_bytes([pair[0], pair[1]]));
             }
@@ -629,7 +631,7 @@ fn run_capture_loop(
             // Real-time Gemini Live duplex mode: stream raw 16kHz PCM directly as user speaks!
             let live_forwarded = if let Ok(g) = mgr.live_tx.lock() {
                 if let Some(ref sink) = *g {
-                    let _ = sink.try_send(bytes.to_vec());
+                    let _ = sink.try_send(bytes);
                     true
                 } else {
                     false

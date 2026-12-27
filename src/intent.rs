@@ -35,7 +35,7 @@ pub enum Intent {
     ListWindows,
     FocusWindow { target: String },
     CloseWindow { target: String },
-    WindowOp { op: String }, // maximize | minimize | restore | close
+    WindowOp { #[serde(rename = "action")] op: String }, // maximize | minimize | restore | close
     PowerAction { action: String }, // lock | sleep | restart | shutdown
     EmptyRecycleBin,
     CleanTemp,

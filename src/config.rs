@@ -160,7 +160,7 @@ pub fn dpapi_save_secret(path: &Path, plaintext: &str) -> Result<(), String> {
     use windows_sys::Win32::Security::Cryptography::{
         CryptProtectData, CRYPT_INTEGER_BLOB,
     };
-    use windows_sys::Win32::System::Memory::LocalFree;
+    use windows_sys::Win32::Foundation::LocalFree;
 
     let bytes = plaintext.as_bytes();
     if bytes.is_empty() {
@@ -205,7 +205,7 @@ pub fn dpapi_load_secret(path: &Path) -> Option<String> {
     use windows_sys::Win32::Security::Cryptography::{
         CryptUnprotectData, CRYPT_INTEGER_BLOB,
     };
-    use windows_sys::Win32::System::Memory::LocalFree;
+    use windows_sys::Win32::Foundation::LocalFree;
 
     let data = std::fs::read(path).ok()?;
     if data.is_empty() || data.len() > 16384 {
