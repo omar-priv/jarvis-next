@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "JARVIS • A1",
+  "version": "2.0.0",
+  "description": "ترقيم عناصر الصفحة عند الضغط على الإضافة وربطها بمساعد JARVIS المحلي.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_title": "ترقيم هذه الصفحة أو إلغاء الترقيم"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/results*"
+      ],
+      "js": [
+        "youtube.js"
+      ]
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1hmnOqsNTqkRqeA+z8p8KCVQsb/CZxZwJREvI+kNs0euri7n2dclFFMuNm6sm3iNKe3CYFTy5YPL4VkoM4PqeFh8xh/dN1HDRnjyBg7gcCGMVngOY2vG8Nx+RsLgyyLdUOafK5PGlbXFUZCwjWa1I1Gy8XepAqIx8/6EJ2X0cRJCA+Iz1lCsJnwZGa6z5aoWI5dOtosa+M6N6QtX28wqDZOIu9dL4CPtC73W2WyV5cLlcd6u8miRQMmIEyAWocY47wPzrUcA6Gdud/h9ZiIyHkGTQL1j3bSN9dQQewsNnY1RJbtuxs2+Iodeq5Xz8HaSnZ1jug7LceZqedsOgkwhZwIDAQAB",
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ]
+}

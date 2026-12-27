@@ -1,0 +1,8 @@
+/target
+jarvis_data/
+*.dpapi
+*.wav
+*.log
+*.WebView2/
+.DS_Store
+Thumbs.db
